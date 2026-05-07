@@ -240,17 +240,6 @@ vpc_id = "vpc-xxxxxxxx"
 
 ---
 
-# 📸 Screenshots to Add
-
-Add screenshots of:
-
-- Terraform plan
-- Terraform apply
-- AWS Console resources
-- OPA validation result
-
----
-
 # 🎯 Learning Outcomes
 
 By completing this project, I learned:
