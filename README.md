@@ -251,11 +251,17 @@ opa eval --input input.json --data policy/policy.rego "data.terraform.deny"
 # 📈 Key Features
 
 ✅ Modular Terraform Architecture
+
 ✅ Remote Backend Configuration
+
 ✅ Infrastructure Automation
+
 ✅ Policy-as-Code Enforcement
+
 ✅ Production-Style Folder Structure
+
 ✅ Cloud Security Best Practices
+
 ✅ Reusable Terraform Modules
 
 ---
