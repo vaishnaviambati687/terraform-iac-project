@@ -1,7 +1,7 @@
 variable "db_username" {
-  default = "admin"
+  type = string
 }
 
 variable "db_password" {
-  default = "Password123!"
+  type = string
 }
