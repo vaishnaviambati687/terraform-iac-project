@@ -1,216 +1,188 @@
-# 🚀 Terraform Infrastructure as Code (IaC) Project
+# Terraform Infrastructure as Code (IaC) Project
 
-## 📌 Project Overview
+## 🚀 Project Overview
 
-This project demonstrates a complete Infrastructure as Code (IaC) setup using Terraform on AWS.
+This project demonstrates the implementation of a complete cloud infrastructure environment using Terraform on [Amazon Web Services](https://aws.amazon.com?utm_source=chatgpt.com) following Infrastructure as Code (IaC) principles.
 
-The project provisions:
+The project provisions core cloud resources including:
 
-- 🌐 VPC and Networking
-- 💻 EC2 Instance
-- 🪣 S3 Bucket
-- 🗄️ RDS Database
-- 🔐 Remote Backend using S3 + DynamoDB
-- 📦 Modular Terraform Structure
-- 🛡️ Policy-as-Code using OPA
+* Virtual Private Cloud (VPC)
+* Public Subnet
+* Route Tables & Internet Gateway
+* EC2 Compute Instance
+* S3 Storage Bucket
+* RDS Database
+* Remote Terraform State Management
+* Policy-as-Code using Open Policy Agent (OPA)
 
-This project follows industry-standard Terraform practices and demonstrates cloud automation, modularity, and infrastructure governance.
+This implementation follows modular Terraform architecture to improve scalability, maintainability, and reusability.
 
 ---
 
-# 🏗️ Architecture
+# 📌 Objectives
+
+* Automate infrastructure deployment using Terraform
+* Implement reusable Terraform modules
+* Configure remote backend state management
+* Apply Policy-as-Code validation
+* Demonstrate production-style IaC structure
+* Maintain version-controlled infrastructure using GitHub
+
+---
+
+# 🏗️ Architecture Diagram
 
 ```text
-                    ┌──────────────────┐
-                    │   Terraform CLI  │
-                    └────────┬─────────┘
-                             │
-                             ▼
-                 ┌──────────────────────┐
-                 │     AWS Provider     │
-                 └────────┬─────────────┘
-                          │
-     ┌────────────────────┼────────────────────┐
-     ▼                    ▼                    ▼
-┌──────────┐       ┌────────────┐       ┌───────────┐
-│   VPC    │       │    EC2     │       │    S3     │
-└──────────┘       └────────────┘       └───────────┘
-                          │
-                          ▼
-                    ┌──────────┐
-                    │   RDS    │
-                    └──────────┘
+                         ┌──────────────────────┐
+                         │      Internet        │
+                         └──────────┬───────────┘
+                                    │
+                         ┌──────────▼───────────┐
+                         │   Internet Gateway   │
+                         └──────────┬───────────┘
+                                    │
+                    ┌───────────────▼────────────────┐
+                    │             VPC                │
+                    │         10.0.0.0/16            │
+                    └───────────────┬────────────────┘
+                                    │
+                   ┌────────────────▼────────────────┐
+                   │         Public Subnet           │
+                   │          10.0.1.0/24            │
+                   └──────────────┬──────────────────┘
+                                  │
+                     ┌────────────▼────────────┐
+                     │      EC2 Instance       │
+                     │      Terraform Host     │
+                     └─────────────────────────┘
 
-Remote State:
-S3 Bucket + DynamoDB Locking
+        ┌─────────────────────┐     ┌─────────────────────┐
+        │      S3 Bucket      │     │     RDS MySQL       │
+        │  Remote State/File  │     │      Database       │
+        └─────────────────────┘     └─────────────────────┘
 
-Policy Validation:
-OPA (Open Policy Agent)
+        ┌──────────────────────────────────────────────┐
+        │        DynamoDB State Lock Table             │
+        └──────────────────────────────────────────────┘
+
+        ┌──────────────────────────────────────────────┐
+        │       OPA Policy-as-Code Validation          │
+        └──────────────────────────────────────────────┘
 ```
 
 ---
 
-# 📁 Project Structure
+# 🛠️ Technologies Used
+
+| Technology                                           | Purpose                     |
+| ---------------------------------------------------- | --------------------------- |
+| Terraform                                            | Infrastructure Provisioning |
+| [AWS](https://aws.amazon.com?utm_source=chatgpt.com) | Cloud Platform              |
+| Open Policy Agent                                    | Policy-as-Code              |
+| GitHub                                               | Version Control             |
+| AWS S3                                               | Remote Terraform State      |
+| DynamoDB                                             | State Locking               |
+| EC2                                                  | Compute Resource            |
+| RDS                                                  | Managed Database            |
+
+---
+
+# 📂 Project Structure
 
 ```text
 terraform-project/
 │
+├── backend.tf
+├── provider.tf
 ├── main.tf
 ├── variables.tf
 ├── outputs.tf
-├── provider.tf
-├── backend.tf
+├── terraform.tfvars
+├── README.md
+├── .gitignore
 │
 ├── modules/
 │   ├── vpc/
+│   │   ├── main.tf
+│   │   ├── variables.tf
+│   │   └── outputs.tf
+│   │
 │   ├── ec2/
 │   ├── s3/
 │   └── rds/
 │
-└── policy/
-    └── policy.rego
+├── policy/
+│   ├── policy.rego
+│   └── input.json
+│
+└── screenshots/
 ```
 
 ---
 
-# ⚙️ Prerequisites
+# ⚙️ Infrastructure Components
 
-Install the following tools:
+## ✅ VPC Configuration
 
-- Terraform
-- AWS CLI
-- Git
-- OPA CLI (Optional)
-
-Verify installation:
-
-```bash
-terraform -v
-aws configure
-git --version
-```
+* Custom VPC creation
+* CIDR block configuration
+* Public subnet deployment
+* Internet Gateway attachment
+* Route table association
 
 ---
 
-# ☁️ AWS Configuration
+## ✅ Compute Resources
 
-Configure AWS CLI:
-
-```bash
-aws configure
-```
-
-Provide:
-
-- AWS Access Key
-- AWS Secret Key
-- Region → `ap-south-1`
+* EC2 instance provisioning
+* Public subnet deployment
+* SSH-enabled infrastructure
+* Resource tagging
 
 ---
 
-# 🔐 Remote Backend Setup
+## ✅ Storage Services
 
-Before running Terraform, manually create:
-
-## 1️⃣ S3 Bucket
-
-Example:
-
-```text
-vaishnavi-terraform-state
-```
-
-## 2️⃣ DynamoDB Table
-
-Example:
-
-```text
-terraform-lock
-```
-
-Partition Key:
-
-```text
-LockID
-```
-
-Type:
-
-```text
-String
-```
+* S3 bucket deployment
+* Remote backend state storage
+* Terraform state version management
 
 ---
 
-# ▶️ Terraform Commands
+## ✅ Database Services
 
-## Initialize Terraform
-
-```bash
-terraform init
-```
-
-## Validate Configuration
-
-```bash
-terraform validate
-```
-
-## Preview Infrastructure
-
-```bash
-terraform plan
-```
-
-## Create Infrastructure
-
-```bash
-terraform apply
-```
-
-## Destroy Infrastructure
-
-```bash
-terraform destroy
-```
+* MySQL RDS instance deployment
+* Automated provisioning
+* Cloud-managed database setup
 
 ---
 
-# 🧩 Modules Used
+# 🔐 Remote Backend Configuration
 
-## 🌐 VPC Module
+Terraform remote backend is configured using:
 
-Creates:
+* **Amazon S3** → Stores Terraform state file
+* **DynamoDB** → Prevents concurrent state modification
 
-- VPC
-- Subnet
-- Internet Gateway
+Benefits:
 
-## 💻 EC2 Module
-
-Creates:
-
-- EC2 instance inside subnet
-
-## 🪣 S3 Module
-
-Creates:
-
-- S3 bucket for storage
-
-## 🗄️ RDS Module
-
-Creates:
-
-- MySQL RDS instance
+* Team collaboration
+* State consistency
+* Infrastructure locking
+* Centralized state management
 
 ---
 
-# 🛡️ Policy as Code (OPA)
+# 🛡️ Policy-as-Code (OPA)
 
-OPA validates infrastructure policies.
+This project integrates Policy-as-Code using OPA.
 
-Example policy:
+### Example Policy:
+
+* EC2 instances must contain mandatory tags
+* Prevents non-compliant infrastructure deployment
+
+### Sample Rego Policy
 
 ```rego
 package terraform
@@ -218,11 +190,57 @@ package terraform
 deny[msg] {
   input.resource_type == "aws_instance"
   not input.tags.Owner
-  msg = "EC2 must have Owner tag"
+  msg = "EC2 instance must contain Owner tag"
 }
 ```
 
-Run OPA validation:
+---
+
+# ▶️ Deployment Instructions
+
+## Step 1 — Initialize Terraform
+
+```bash
+terraform init
+```
+
+---
+
+## Step 2 — Validate Configuration
+
+```bash
+terraform validate
+```
+
+---
+
+## Step 3 — Preview Infrastructure
+
+```bash
+terraform plan
+```
+
+---
+
+## Step 4 — Deploy Infrastructure
+
+```bash
+terraform apply
+```
+
+---
+
+## Step 5 — Destroy Infrastructure
+
+```bash
+terraform destroy
+```
+
+---
+
+# 🔍 OPA Policy Validation
+
+Run policy validation using:
 
 ```bash
 opa eval --input input.json --data policy/policy.rego "data.terraform.deny"
@@ -230,32 +248,46 @@ opa eval --input input.json --data policy/policy.rego "data.terraform.deny"
 
 ---
 
-# 📊 Outputs
+# 📈 Key Features
 
-Example output:
-
-```bash
-vpc_id = "vpc-xxxxxxxx"
-```
+✅ Modular Terraform Architecture
+✅ Remote Backend Configuration
+✅ Infrastructure Automation
+✅ Policy-as-Code Enforcement
+✅ Production-Style Folder Structure
+✅ Cloud Security Best Practices
+✅ Reusable Terraform Modules
 
 ---
 
 # 🎯 Learning Outcomes
 
-By completing this project, I learned:
+Through this project, the following cloud engineering concepts were implemented:
 
-- Infrastructure as Code using Terraform
-- AWS resource provisioning
-- Modular Terraform architecture
-- Remote backend configuration
-- State locking with DynamoDB
-- Policy-as-Code using OPA
-- Cloud automation best practices
+* Infrastructure as Code (IaC)
+* Cloud Networking
+* Terraform Modules
+* Remote State Management
+* Policy-as-Code
+* Infrastructure Automation
+* Version Control Integration
+* AWS Resource Provisioning
+
+---
+
+# 🔮 Future Enhancements
+
+* CI/CD integration using [GitHub Actions](https://github.com/features/actions?utm_source=chatgpt.com)
+* Auto Scaling Groups
+* Multi-environment deployment
+* Terraform Workspaces
+* Monitoring using [Amazon CloudWatch](https://aws.amazon.com/cloudwatch/?utm_source=chatgpt.com)
+* Docker & Kubernetes integration
 
 ---
 
 # 👩‍💻 Author
 
-## Vaishnavi
-
-Terraform | AWS | DevOps | Cloud Computing
+**Vaishnavi Ambati**
+Cloud & DevOps Enthusiast
+Terraform | AWS | Python
